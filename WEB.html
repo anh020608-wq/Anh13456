@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vĩnh Long - Điểm Đến Du Lịch Miền Tây</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Roboto+Slab:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2a7d2e;
+            --secondary-color: #f5a623;
+            --light-color: #f9f9f9;
+            --dark-color: #333;
+            --text-color: #444;
+        }
+
+        body {
+            font-family: 'Roboto Slab', serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f0f7f0;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://sohanews.sohacdn.com/zoom/480_300/160588918557773824/2023/7/29/photo1690600442502-16906004426151327104009.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: var(--secondary-color);
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 18px;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+margin: 0 auto 30px;
+            color: #eee;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .btn:hover {
+            background-color: #e69500;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Giới thiệu */
+        .intro {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .intro-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .intro-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .intro-text h2 {
+            font-size: 36px;
+            color: var(--primary-color);
+        }
+
+        .intro-text p {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .intro-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .intro-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Địa điểm du lịch */
+        .destinations {
+            padding: 80px 0;
+            background-color: #f5f9f5;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 15%;
+        }
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .destination-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .destination-img {
+            height: 250px;
+            overflow: hidden;
+position: relative;
+        }
+
+        .destination-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .destination-card:hover .destination-img img {
+            transform: scale(1.1);
+        }
+
+        .destination-info {
+            padding: 25px;
+        }
+
+        .destination-info h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .destination-info p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .destination-features {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .feature i {
+            color: var(--secondary-color);
+            margin-right: 5px;
+        }
+
+        /* Phần chèn ảnh */
+        .upload-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .upload-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #f9f9f9;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .upload-instructions {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #e8f5e9;
+            border-radius: 10px;
+        }
+
+        .upload-instructions h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .upload-instructions p {
+            margin-bottom: 10px;
+        }
+
+        .upload-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .upload-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 2px dashed #ddd;
+            transition: all 0.3s;
+        }
+
+        .upload-item:hover {
+            border-color: var(--primary-color);
+        }
+
+        .upload-item h4 {
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .upload-preview {
+            width: 100%;
+            height: 180px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .upload-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+.default-img-text {
+            color: #999;
+            font-style: italic;
+        }
+
+        .upload-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .upload-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .upload-btn:hover {
+            background-color: #1e6b22;
+        }
+
+        .remove-btn {
+            background-color: #f44336;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .remove-btn:hover {
+            background-color: #d32f2f;
+        }
+
+        .upload-input {
+            display: none;
+        }
+
+        .upload-status {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .upload-status.success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+
+        .upload-status.error {
+            background-color: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+
+        /* Bản đồ */
+        .map-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            font-size: 22px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+height: 3px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-column p {
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .upload-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section-title h2 {
+                font-size: 30px;
+            }
+            
+            .destination-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .intro-content, .footer-content {
+                flex-direction: column;
+            }
+            
+            .upload-container {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .btn {
+                padding: 10px 25px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class=""></i>
+                    <span>Du Lịch Vĩnh Long </span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Trang Chủ</a></li>
+                        <li><a href="#intro">Giới Thiệu</a></li>
+                        <li><a href="#destinations">Địa Điểm</a></li>
+                        <li><a href="#map">Bản Đồ</a></li>
+                        <li><a href="#contact">Liên Hệ</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="hero" id="home">
+                <h1>Khám Phá Vẻ Đẹp Vĩnh Long</h1>
+                <p>Vùng đất miền Tây sông nước hiền hòa với những cù lao xanh mát, vườn cây trái trĩu quả và nét văn hóa đặc trưng của miền sông nước.</p>
+                <a href="#destinations" class="btn">Khám Phá Ngay</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Giới thiệu -->
+    <section class="intro" id="intro">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text">
+                    <h2>Vĩnh Long - Vùng Đất Của Những Cù Lao Xanh</h2>
+                    <p>Vĩnh Long là một tỉnh thuộc đồng bằng sông Cửu Long, nằm giữa hai nhánh sông Tiền và sông Hậu. Nơi đây nổi tiếng với hệ thống sông ngòi chằng chịt, những cù lao màu mỡ và vườn cây ăn trái trĩu quả.</p>
+                    <p>Đến với Vĩnh Long, du khách sẽ được trải nghiệm không gian yên bình của miền quê sông nước, thưởng thức đặc sản địa phương và khám phá nét văn hóa đặc trưng của cư dân miền Tây.</p>
+                    <a href="#destinations" class="btn">Xem Địa Điểm Nổi Bật</a>
+                </div>
+                <div class="intro-image">
+                    <img src="https://digishop.vnpt.vn/digitalShop/images/news/1750068888122Vinh%20long%202.jpg" alt="Cảnh đẹp Vĩnh Long">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Địa điểm du lịch
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <div class="section-title">
+                <h2>Địa Điểm Du Lịch Nổi Bật</h2>
+            </div>
+            
+            <div class="destination-grid">
+                <!-- Địa điểm 1 -->
+                <div class="destination-card">
+                    <div class="destination-img">
+                        <img id="location-img-1" src="data:image/jpeg;base64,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" alt="Cù lao An Bình">
+                    </div>
+<div class="destination-info">
+                        <h3>Cù Lao An Bình</h3>
+                        <p>Một trong những cù lao lớn nhất của Vĩnh Long, nổi tiếng với những vườn cây ăn trái xanh mướt, đặc biệt là chôm chôm, sầu riêng, bưởi da xanh.
+						 Cù lao An Bình (Vĩnh Long) là một ốc đảo xanh mát giữa sông Tiền và sông Cổ Chiên, thuộc huyện Long Hồ, nổi tiếng với du lịch sinh thái miệt vườn sông nước, vườn cây ăn trái (chôm chôm, nhãn, măng cụt), các hoạt động dân dã (hái trái, tát mương bắt cá), và văn hóa địa phương đặc trưng (đờn ca tài tử, làm cốm, kẹo dừa). Du khách từ thành phố Vĩnh Long có thể đi phà qua để trải nghiệm nghỉ dưỡng homestay, khám phá kênh rạch, và thưởng thức ẩm thực miền Tây
+						 </p>
+						         <div class="container">
+            <h1>Khám Phá Cù Lao An Bình</h1>
+            <p>Ốc đảo xanh bình yên giữa lòng sông Tiền và sông Cổ Chiên</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#tongquan">Tổng Quan</a></li>
+            <li><a href="#hoatdong">Hoạt Động</a></li>
+            <li><a href="#amthuc">Ẩm Thực</a></li>
+            <li><a href="#thongtin">Thông Tin</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section id="tongquan">
+            <h2>Tổng quan về Cù lao An Bình</h2>
+            <p>Cù lao An Bình gồm 4 xã (An Bình, Bình Hòa Phước, Hòa Ninh và Đồng Phú) thuộc huyện Long Hồ, tỉnh Vĩnh Long. Với khí hậu trong lành và những vườn cây trái sum suê, đây là điểm đến du lịch sinh thái tiêu biểu của miền Tây Nam Bộ trong năm 2025.</p>
+        </section>
+
+        <section id="hoatdong">
+            <h2>Trải nghiệm thú vị</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Vườn Trái Cây</h3>
+                    <p>Thưởng thức chôm chôm, nhãn, xoài chín mọng trực tiếp tại vườn.</p>
+                </div>
+                <div class="card">
+                    <h3>Du Lịch Xanh</h3>
+                    <p>Chèo xuồng ba lá len lỏi qua các con rạch nhỏ rợp bóng dừa nước.</p>
+                </div>
+                <div class="card">
+                    <h3>KDL Vinh Sang</h3>
+                    <p>Trải nghiệm các trò chơi dân gian như trượt cỏ, cưỡi đà điểu, và bắt cá.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="amthuc">
+            <h2>Ẩm thực đặc trưng</h2>
+            <p>Đừng quên thưởng thức các món ăn dân dã như **cá tai tượng chiên xù**, **lẩu mắm**, và các loại bánh dân gian được chế biến theo phong cách truyền thống.</p>
+        </section>
+
+        <section id="thongtin">
+            <h2>Thông tin du khách</h2>
+            <ul>
+                <li><strong>Vị trí:</strong> Huyện Long Hồ, tỉnh Vĩnh Long (cách TP. Vĩnh Long một con sông).</li>
+                <li><strong>Cách di chuyển:</strong> Du khách có thể đi phà từ bến phà An Bình (TP. Vĩnh Long).</li>
+                <li><strong>Thời điểm lý tưởng:</strong> Quanh năm, đặc biệt là mùa trái chín từ tháng 5 đến tháng 7.</li>
+            </ul>
+        </section>
+    </main>
+                        <div class="destination-features">
+                            <div class="feature">
+                                <i class="fas fa-tree"></i> Vườn cây ăn trái
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-ship"></i> Đò ngang
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-utensils"></i> Ẩm thực địa phương
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Địa điểm 2 -->
+                <div class="destination-card">
+                    <div class="destination-img">
+                        <img id="location-img-2" src="https://cdn.vntrip.vn/cam-nang/wp-content/uploads/2018/09/cho-noi-cai-be-tien-giang-vntrip8-1.jpg" alt="Chợ nổi Cái Bè">
+                    </div>
+                    <div class="destination-info">
+                        <h3>Chợ Nổi Cái Bè</h3>
+                        <p>Chợ nổi nằm ở ngã ba sông Tiền, thuộc địa phận ba tỉnh Vĩnh Long, Tiền Giang và Bến Tre. Đây là chợ đầu mối lớn của khu vực với đặc trưng mua bán trên sông.</p>
+						
+    <!-- Lớp phủ Header -->
+    <header class="hero-section">
+        <div class="overlay">
+            <h1>Chợ Nổi Cái Bè</h1>
+            <p>Hành trình khám phá văn hóa thương hồ đặc sắc nhất miền Tây</p>
+            <a href="#khampha" class="btn">Khám Phá Ngay</a>
+        </div>
+    </header>
+
+    <!-- Thanh Menu -->
+    <nav>
+        <ul>
+            <li><a href="#tongquan">Tổng Quan</a></li>
+            <li><a href="#trainghiem">Trải Nghiệm</a></li>
+            <li><a href="#amthuc">Ẩm Thực</a></li>
+            <li><a href="#kinhnghiem">Kinh Nghiệm</a></li>
+        </ul>
+    </nav>
+
+    <main id="khampha">
+        <!-- Tổng quan -->
+        <section id="tongquan" class="container">
+            <h2>Giới thiệu chung</h2>
+            <p>Nằm tại thị trấn Cái Bè, huyện Cái Bè, tỉnh Tiền Giang, <strong>Chợ nổi Cái Bè</strong> là nơi tiếp giáp của ba tỉnh: Tiền Giang, Bến Tre và Vĩnh Long. Đây từng là một trong những trạm trung chuyển trái cây và hàng hóa lớn nhất vùng đồng bằng sông Cửu Long.</p>
+        </section>
+
+        <!-- Trải nghiệm -->
+        <section id="trainghiem" class="bg-light">
+            <div class="container">
+                <h2>Hoạt động đặc sắc</h2>
+                <div class="features">
+                    <div class="feature-item">
+                        <h3>Cây "Bẹo" Độc Đáo</h3>
+                        <p>Quan sát những cây sào treo hàng hóa - hình thức quảng cáo không lời nhưng vô cùng hiệu quả của người dân sông nước.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Lênh Đênh Trên Ghe</h3>
+                        <p>Thuê một chiếc tàu nhỏ để len lỏi qua hàng trăm chiếc ghe chở đầy trái cây, nông sản chín mọng.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Làng Nghề Truyền Thống</h3>
+                        <p>Tham quan cơ sở làm kẹo dừa, bánh tráng và cốm ngay cạnh bờ sông sau khi tan họp chợ.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ẩm thực -->
+        <section id="amthuc" class="container">
+            <h2>Ẩm thực trên ghe</h2>
+            <p>Hãy thử cảm giác tô bún riêu, hủ tiếu nóng hổi được trao tay ngay trên mặt nước hay thưởng thức ly "cafe kho" độc đáo trong không gian bồng bềnh buổi sớm.</p>
+        </section>
+
+        <!-- Kinh nghiệm -->
+        <section id="kinhnghiem" class="info-box container">
+            <h2>Kinh nghiệm đi chợ năm 2025</h2>
+            <ul>
+                <li><strong>Thời gian:</strong> Nên đi từ 5:00 - 7:00 sáng để thấy cảnh họp chợ sầm uất nhất.</li>
+                <li><strong>Giá vé tàu:</strong> Thường dao động từ 500.000đ - 800.000đ/tàu tùy số lượng người.</li>
+                <li><strong>Lưu ý:</strong> Nên hỏi giá trước khi mua trái cây và luôn mặc áo phao khi di chuyển trên sông.</li>
+            </ul>
+        </section>
+    </main>
+                        <div class="destination-features">
+                            <div class="feature">
+                                <i class="fas fa-shopping-basket"></i> Chợ nổi
+</div>
+                            <div class="feature">
+                                <i class="fas fa-water"></i> Sông nước
+                            </div
+                            </div>
+                        </div>
+                
+                    </div>
+                </div>
+                
+                <!-- Địa điểm 3 -->
+                <div class="destination-card">
+                    <div class="destination-img">
+                        <img id="location-img-3" src="https://vuonhoaphatgiao.com/uploads/noidung/images/tu_vien/tien-chau.jpg" alt="Chùa Tiên Châu">
+                    </div>
+                    <div class="destination-info">
+                        <h3>Chùa Tiên Châu</h3>
+                        <p>Ngôi chùa cổ có kiến trúc độc đáo kết hợp giữa phong cách Việt và Khmer, tọa lạc trên cù lao An Bình. Chùa được xây dựng từ năm 1806 và là di tích lịch sử cấp quốc gia.</p>
+						
+    <header>
+        <div class="hero-text">
+            <h1>Chùa Tiên Châu</h1>
+            <p>Ngôi chùa cổ hơn 250 năm tuổi trên Cù lao An Bình</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#lichsu">Lịch Sử</a></li>
+            <li><a href="#kientruc">Kiến Trúc</a></li>
+            <li><a href="#thongtin">Thông Tin</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section id="lichsu">
+            <h2>Lịch sử hình thành</h2>
+            <div class="content-flex">
+                <p>Chùa Tiên Châu (còn gọi là chùa Di Đà) tọa lạc tại ấp Bình Lương, xã An Bình, huyện Long Hồ, tỉnh Vĩnh Long. Đây là một trong những ngôi chùa cổ nhất tỉnh, được xây dựng từ khoảng năm 1750. Chùa đã được Bộ Văn hóa - Thông tin công nhận là Di tích Lịch sử - Văn hóa cấp quốc gia.</p>
+            </div>
+        </section>
+
+        <section id="kientruc" class="bg-light">
+            <h2>Nét đẹp Kiến trúc</h2>
+            <p>Chùa có kiến trúc hình chữ "Tam", gồm ba dãy nhà nối liền nhau: chánh điện, hậu tổ và nhà hậu. Điểm nhấn đặc biệt là:</p>
+            <div class="grid">
+                <div class="card">
+                    <h3>Hệ thống cột gỗ</h3>
+                    <p>Có tất cả 96 cột gỗ quý được chạm khắc tinh xảo, tạo nên vẻ bề thế và cổ kính.</p>
+                </div>
+                <div class="card">
+                    <h3>Hoành phi câu đối</h3>
+                    <p>Các bức hoành phi, bao lam được sơn son thếp vàng với những đường nét hoa văn rồng phượng tỉ mỉ.</p>
+                </div>
+                <div class="card">
+                    <h3>Tượng Phật cổ</h3>
+                    <p>Nơi đây lưu giữ nhiều pho tượng quý, tiêu biểu là pho tượng Phật Di Đà bằng đất sét khổng lồ.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="thongtin">
+            <div class="info-card">
+                <h2>Thông tin tham quan 2025</h2>
+                <p>📍 <strong>Vị trí:</strong> Đối diện bến phà An Bình, phường 1, TP. Vĩnh Long.</p>
+                <p>🛶 <strong>Di chuyển:</strong> Bạn chỉ cần đi phà An Bình qua sông Tiền, chùa nằm ngay cạnh bến phà.</p>
+                <p>🙏 <strong>Lưu ý:</strong> Nên ăn mặc lịch sự khi vào viếng chùa và giữ yên lặng.</p>
+            </div>
+        </section>
+    </main>
+                        <div class="destination-features">
+                            <div class="feature">
+                                <i class="fas fa-place-of-worship"></i> Di tích
+</div>
+                            <div class="feature">
+                                <i class="fas fa-history"></i> Lịch sử
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-archway"></i> Kiến trúc
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+<!-- Địa điểm 4 -->
+<div class="destination-card">
+    <div class="destination-img">
+        <img src="https://thamhiemmekong.com/wp-content/uploads/2020/03/vanthanhmieuvinhlong1.jpg"
+             alt="Văn Thánh Miếu Vĩnh Long">
+    </div>
+
+    <div class="destination-info">
+        <h3>Văn Thánh Miếu Vĩnh Long</h3>
+
+        <p>
+            Văn Thánh Miếu Vĩnh Long là một trong những di tích lịch sử – văn hóa tiêu biểu
+            của tỉnh Vĩnh Long, được xây dựng nhằm tôn vinh Khổng Tử và các bậc hiền tài,
+            thể hiện truyền thống hiếu học và tôn sư trọng đạo của dân tộc Việt Nam.
+        </p>
+
+        <p>
+            Văn Thánh Miếu tọa lạc tại thành phố Vĩnh Long, có kiến trúc cổ kính, hài hòa
+            với không gian thiên nhiên. Trải qua nhiều thăng trầm lịch sử, nơi đây vẫn
+            giữ được những giá trị văn hóa đặc sắc và là điểm đến tham quan, học tập
+            của đông đảo học sinh, sinh viên và du khách.
+        </p>
+
+        <div class="destination-features">
+            <div class="feature">
+                <i class="fas fa-monument"></i> Di tích
+            </div>
+            <div class="feature">
+                <i class="fas fa-landmark"></i> Văn hóa
+            </div>
+            <div class="feature">
+                <i class="fas fa-book"></i> Lịch sử
+            </div>
+        </div>
+    </div>
+</div>
+                
+                <!-- Địa điểm 5 -->
+                <div class="destination-card">
+                    <div class="destination-img">
+                        <img id="location-img-5" src="https://r2.nucuoimekong.com/wp-content/uploads/khu-du-lich-ong-de-can-tho.jpg" alt="Khu du lịch sinh thái">
+                    </div>
+                    <div class="destination-info">
+                        <h3>Khu Du Lịch Sinh Thái Ông Đề</h3>
+						 <p>Điểm đến lý tưởng mang đậm chất miền Tây sông nước</p>
+    </header>
+
+    <nav>
+        <a href="#gioithieu">Giới thiệu</a>
+        <a href="#hoatdong">Hoạt động</a>
+        <a href="#amthuc">Ẩm thực</a>
+        <a href="#lienhe">Liên hệ</a>
+    </nav>
+
+    <main>
+        <section id="gioithieu">
+            <h2>Giới thiệu chung</h2>
+            <p><strong>Khu du lịch sinh thái Ông Đề</strong> tọa lạc tại Tổ 26, ấp Mỹ Ái, xã Mỹ Khánh, huyện Phong Điền, TP. Cần Thơ. Đây là điểm đến nổi tiếng với không gian miệt vườn xanh mát, mang đến cho du khách những trải nghiệm dân dã, gần gũi với thiên nhiên và văn hóa miền Tây Nam Bộ.</p>
+        </section>
+
+        <section id="hoatdong">
+            <h2>Các hoạt động hấp dẫn</h2>
+            <ul>
+                <li><strong>Trò chơi dân gian dưới nước:</strong> Tham gia các trò chơi vui nhộn như đi cầu khỉ, bắt cá, tát mương, oẳn tù tì ụp bột, v.v.</li>
+                <li><strong>Tham quan miệt vườn:</strong> Dạo quanh những vườn cây ăn trái xanh tốt và chụp những bức ảnh kỷ niệm với cầu khỉ, nhà lá truyền thống.</li>
+                <li><strong>Chụp ảnh và check-in:</strong> Dịch vụ cho thuê áo bà ba, nón lá giúp bạn có những bức ảnh đậm chất miền Tây.</li>
+                <li><strong>Sự kiện giải trí:</strong> Thưởng thức các chương trình Lô Tô Show và Hội Chợ Quê vào các ngày cuối tuần.</li>
+            </ul>
+        </section>
+
+        <section id="amthuc">
+            <h2>Ẩm thực đồng quê</h2>
+            <p>Du khách sẽ được thưởng thức các món ăn và bánh dân gian đặc trưng Nam Bộ như bánh xèo, bánh bò, bánh lá mít với hương vị ngọt ngào của cốt dừa và gạo xay.</p>
+        </section>
+
+        <section id="lienhe">
+            <h2>Thông tin liên hệ</h2>
+            <p><strong>Địa chỉ:</strong> Tổ 26, ấp Mỹ Ái, xã Mỹ Khánh, huyện Phong Điền, TP. Cần Thơ.</p>
+            <p><strong>Giờ mở cửa:</strong> 07:30 - 17:30 hàng ngày.</p>
+            <p><strong>Trang web:</strong> <a href="https://ongde.vn/vi" target="_blank">Ông Đề</a></p>
+            <p><strong>Facebook:</strong> <a href="https://www.facebook.com/share/1D7dETeeW5/?mibextid=wwXIfr" target="_blank">Làng Du Lịch Ông Đề</a></p>
+        </section>
+    </main>
+
+    <footer>
+                        <p>Khu du lịch sinh thái rộng lớn với hệ thống vườn cây ăn trái, nhà vườn truyền thống và các hoạt động trải nghiệm đời sống miền Tây như chèo xuồng, câu cá, hái trái cây.</p>
+                        <div class="destination-features">
+                            <div class="feature">
+                                <i class="fas fa-leaf"></i> Sinh thái
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-fish"></i> Câu cá
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-apple-alt"></i> Vườn trái cây
+</div>
+                        </div>
+                     
+                    </div>
+                </div>
+                
+                <!-- Địa điểm 6 -->
+                <div class="destination-card">
+                    <div class="destination-img">
+                        <img id="location-img-6" src="https://cly.1cdn.vn/2022/12/09/xahoi-cdn.congly.vn-news-2022-12-08-_trang-tri-hoa-van-tren-san-1-.jpg" alt="Làng nghề truyền thống">
+                    </div>
+     <div class="container">
+        <p>
+            Làng gốm truyền thống Vĩnh Long là một trong những làng nghề lâu đời
+            của vùng Đồng bằng sông Cửu Long, gắn liền với đời sống sinh hoạt
+            và văn hóa của người dân địa phương. Nghề gốm nơi đây đã tồn tại
+            và phát triển qua nhiều thế hệ.
+        </p>
+
+        <p>
+            Các sản phẩm gốm Vĩnh Long được làm hoàn toàn thủ công từ đất sét,
+            trải qua nhiều công đoạn như tạo hình, phơi khô và nung trong lò.
+            Nhờ bàn tay khéo léo của các nghệ nhân, những sản phẩm như lu, khạp,
+            chậu, bình gốm mang vẻ đẹp mộc mạc nhưng bền chắc.
+        </p>
+
+        <p>
+            Ngày nay, làng gốm không chỉ góp phần gìn giữ giá trị truyền thống
+            mà còn trở thành điểm tham quan hấp dẫn du khách trong và ngoài nước,
+            góp phần quảng bá văn hóa và phát triển du lịch tỉnh Vĩnh Long.
+        </p>
+    </div>
+                        <div class="destination-features">
+                            <div class="feature">
+                                <i class="fas fa-hands"></i> Thủ công
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-clay-brick"></i> Gốm sứ
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-village"></i> Làng nghề
+                            </div>
+                        </div>
+                      
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bản đồ -->
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Bản Đồ Du Lịch Vĩnh Long</h2>
+            </div>
+            <p style="text-align: center; margin-bottom: 20px; font-size: 18px;">Khám phá các địa điểm du lịch hấp dẫn của Vĩnh Long trên bản đồ tương tác</p>
+            
+            <div class="map-container">
+                <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125680.59462790051!2d105.92332840000001!3d10.248389999999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310a7e0c85b7b6c9%3A0xbbd2cea2b4c5b5fe!2zVmluaCBMb25nLCBWaW5oIExvbmcgUHJvdmluY2UsIFZpZXRuYW0!5e0!3m2!1sen!2s!4v1690000000000!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Du lịch Vĩnh Long </h3>
+                    <p>Chúng tôi cung cấp thông tin đầy đủ và chi tiết nhất về các điểm du lịch tại Vĩnh Long, giúp du khách có những trải nghiệm tuyệt vời nhất tại vùng đất miền Tây sông nước.</p>
+                    <div class="social-links">
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liên Hệ</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Trường THCS-THPT Thanh Bình,Quới Thiện, Vũng Liêm, Vĩnh Long</p>
+		<footer class="footer">
+    <p>
+        <i class="fas fa-user"></i> Người thực hiện:<br>
+        Phan Quỳnh Anh<br>
+        Nguyễn Trang Nhã<br>
+        Nguyễn Yến Nhi<br>
+        Trần Thị Hồng Quế
+    </p>
+</footer>
+
+                    <p><i class="fas fa-phone"></i> 0270 3 123 45</p>
+                    <p><i class="fas fa-envelope"></i> info@dulichvinhlong.vn</p>
+                    <p><i class="fas fa-clock"></i> Thứ 2 - Chủ nhật: 7:00 - 16:30</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liên Kết Nhanh</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Trang Chủ</a></li>
+                        <li><a href="#intro">Giới Thiệu Vĩnh Long</a></li>
+                        <li><a href="#destinations">Địa Điểm Du Lịch</a></li>
+                        <li><a href="#upload">Chèn Ảnh</a></li>
+                        <li><a href="#map">Bản Đồ</a></li>
+                        <li><a href="#contact">Liên Hệ & Hỗ Trợ</a></li>
+                    </ul>
+                </div>
+            </div>
+     
+        
+    </script>
+</body>
+</html>
